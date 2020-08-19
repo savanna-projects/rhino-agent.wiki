@@ -4,6 +4,6 @@
 * [Register (Free)](./register 'Register')
 
 ## Reference
-* [Configurations](./ApiReference/Configurations 'Configurations')
-* [Models](./ApiReference/Models 'Models')
-* [Test Cases (Rhino Specs)](./ApiReference/TestCases 'TestCases')
+* [Configurations](./Configurations 'Configurations')
+* [Models](./Models 'Models')
+* [Test Cases (Rhino Specs)](./TestCases 'TestCases')
