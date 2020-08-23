@@ -5,7 +5,7 @@ Use the following API methods run automation specs and get _**Rhino Test Run**_ 
 Runs an existing configuration and returns _**Rhino Test Run**_ object.
 
 ```
-GET /:configuration_id
+GET /api/v3/rhino/configurations/:configuration_id
 ```
 
 |Name            |Type  |Description                             |
@@ -29,14 +29,14 @@ GET /:configuration_id
       "key": "rhino-documentation-#001",
       "testSuite": "",
       "testRunKey": "unattached-2020.08.19.06.36.43.698",
-      "scenario": "search students on https:/student web-site",
+      "scenario": "search students on https://gravitymvctestapplication.azurewebsites.net/student web-site",
       "reasonPhrase": "",
       "actual": true,
       "steps": [
         {
           "identifier": "unattached-2020.08.19.06.36.43.698-rhino-documentation-#001-0-0-0",
           "testCase": "",
-          "action": "1. go to url {https:/student} using any compliant web-browser",
+          "action": "1. go to url {https://gravitymvctestapplication.azurewebsites.net/student} using any compliant web-browser",
           "command": "GoToUrl",
           "expected": "<span>assert {url} match {gravitymvctestapplication.azurewebsites.net}</span>",
           "actual": true,
@@ -58,7 +58,7 @@ GET /:configuration_id
         {
           "identifier": "unattached-2020.08.19.06.36.43.698-rhino-documentation-#001-0-0-2",
           "testCase": "",
-          "action": "3. send keys {Carson} into {/input[@id='SearchString']}",
+          "action": "3. send keys {Carson} into {//input[@id='SearchString']}",
           "command": "SendKeys",
           "expected": "",
           "actual": true,
@@ -82,7 +82,7 @@ GET /:configuration_id
           "testCase": "",
           "action": "5. wait for {3000} milliseconds",
           "command": "Wait",
-          "expected": "<span>assert {count} on {/td[@id]} is greater than {0}</span>",
+          "expected": "<span>assert {count} on {//td[@id]} is greater than {0}</span>",
           "actual": true,
           "reasonPhrase": "",
           "link": "",
@@ -116,11 +116,11 @@ GET /:configuration_id
       "iteration": 0,
       "dataSource": [
         {
-          "address": "https:/student",
+          "address": "https://gravitymvctestapplication.azurewebsites.net/student",
           "address-expected": "gravitymvctestapplication.azurewebsites.net",
-          "search-text-box": "/input[@id='SearchString']",
+          "search-text-box": "//input[@id='SearchString']",
           "search-button": "#SearchButton",
-          "students-table": "/td[@id]"
+          "students-table": "//td[@id]"
         }
       ],
       "modelEntries": [],
@@ -244,7 +244,7 @@ The following system fields are always included in the response:
 |------------|---------|-------------------------------------------------------------------------------------------|
 |identifier  |string   |The unique identifier of this _**Rhino Test Step*_.                                        |
 |testCase    |string   |The parent test case identifier.                                                           |
-|action      |string   |The test action (i.e. go to URL {https:/www.foo.io}).                                     |
+|action      |string   |The test action (i.e. go to URL {https://www.foo.io}).                                     |
 |command     |string   |The command used for this action (plugin command).                                         |
 |expected    |string   |The expected result of this _**Rhino Test Step*_.                                          |
 |actual      |boolean  |The actual result of this _**Rhino Test Case**_. ```true``` for pass, ```false``` for fail.|
@@ -271,7 +271,7 @@ The following system fields are always included in the response:
 Runs an existing _**Rhino Test Case**_ collection and returns _**Rhino Test Run**_ object. The execution will be done on all configurations attached to this collection.
 
 ```
-GET /:collection_id
+GET /api/v3/rhino/collections/:collection_id
 ```
 
 |Name         |Type  |Description                          |
@@ -294,7 +294,7 @@ The response body follows the same format as [Run by Configuration](#run-by-conf
 Runs an existing _**Rhino Test Case**_ collection and returns _**Rhino Test Run**_ object.
 
 ```
-GET /:configuration_id
+GET /api/v3/rhino/collections/:collection_id/configurations/:configuration_id
 ```
 
 |Name            |Type  |Description                             |
@@ -318,7 +318,7 @@ The response body follows the same format as [Run by Configuration](#run-by-conf
 Executes a collection of _**Rhino Configuration**_ without saving the configurations under Rhino Server State.
 
 ```
-POST /execute
+POST /api/v3/rhino/configurations/execute
 ```
 
 ### Request Fields
@@ -333,7 +333,7 @@ A collection of _**Rhino Configuration**_. Each item in the request body follows
         "driverParameters": [
             {
                 "driver": "ChromeDriver",
-                "driverBinaries": "http:/hub"
+                "driverBinaries": "http://localhost:4444/wd/hub"
             }
         ],
         "dataSource": [ ],
@@ -398,7 +398,7 @@ The response body follows the same format as [Run by Configuration](#run-by-conf
 Runs _**Rhino Spec**_ directly from the request body.
 
 ```
-POST /:configuration_id
+POST /api/v3/rhino/configurations/:configuration_id
 ```
 
 |Name            |Type  |Description                             |
@@ -413,7 +413,7 @@ Please see below for a typical request:
 
 ```
 [test-id] rhino-documentation-#001
-[test-scenario] search students on https:/student web-site
+[test-scenario] search students on https://gravitymvctestapplication.azurewebsites.net/student web-site
 
 [test-actions]
 1. go to url {@address} using any compliant web-browser
@@ -430,11 +430,11 @@ Please see below for a typical request:
 [test-data-provider]
 [
 	{
-		"address":"https:/student",
+		"address":"https://gravitymvctestapplication.azurewebsites.net/student",
 		"address-expected":"gravitymvctestapplication.azurewebsites.net",
-		"search-text-box":"/input[@id='SearchString']",
+		"search-text-box":"//input[@id='SearchString']",
 		"search-button":"#SearchButton",
-		"students-table": "/td[@id]"
+		"students-table": "//td[@id]"
 	}
 ]
 

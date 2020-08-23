@@ -1,13 +1,13 @@
 # API: Debug
 Use the following API methods to simulate a debugging process of your automation and gets underline exceptions and extractions.
 
-> Note, the API used for these requests is the underline [Gravity API](https:/gravity-api?tab=repositories).
+> Note, the API used for these requests is the underline [Gravity API](https://github.com/gravity-api?tab=repositories).
 
 ## Execute Gravity API Request
 Returns an _**Orbit Response**_ object.
 
 ```
-GET /debug
+GET /api/v3/debug
 ```
 
 ### Request Content
@@ -53,7 +53,7 @@ Please see below for a typical request:
       "ElementAttributeToActOn": "",
       "ElementToActOn": "",
       "RegularExpression": ".*",
-      "Argument": "https:/student"
+      "Argument": "https://gravitymvctestapplication.azurewebsites.net/student"
     },
     {
       "ActionType": "Assert",
@@ -84,7 +84,7 @@ Please see below for a typical request:
       "RepeatReference": 0,
       "Actions": [],
       "ElementAttributeToActOn": "",
-      "ElementToActOn": "/input[@id='SearchString']",
+      "ElementToActOn": "//input[@id='SearchString']",
       "RegularExpression": ".*",
       "Argument": "Carson"
     },
@@ -117,7 +117,7 @@ Please see below for a typical request:
       "RepeatReference": 0,
       "Actions": [],
       "ElementAttributeToActOn": "",
-      "ElementToActOn": "/td[@id]",
+      "ElementToActOn": "//td[@id]",
       "RegularExpression": ".*",
       "Argument": "{{$ --count --gt:0}}"
     },
@@ -230,7 +230,7 @@ Please see below for a typical response:
       "entities": [
         {
           "entityContentEntries": {
-            "actual": "https:/student",
+            "actual": "https://gravitymvctestapplication.azurewebsites.net/student",
             "expected": "gravitymvctestapplication.azurewebsites.net",
             "method": "match",
             "assertion": "true"

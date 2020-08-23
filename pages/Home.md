@@ -1,18 +1,18 @@
 # Rhino API Reference Guide
 
 ## Getting Started
-* [Register (Free)](./register.md 'Register')
-* [Deployment](./Deployment.md 'Deployment')
-* [Connect to Widget](./ConnectWidget.md 'ConnectWidget')
-* [Widget Overview](./WidgetOverview.md 'WidgetOverview')
-* [Your First Automation](./YourFirstAutomation.md 'YourFirstAutomation')
-* [Running on a Command Line](./CommandLine.md 'CommandLine')
-* [IIS Deployment](./IISDeployment.md 'IISDeployment')
+* [Register (Free)](./GettingStarted/register 'Register')
+* [Deployment](./GettingStarted/Deployment 'Deployment')
+* [Connect to Widget](./GettingStarted/ConnectWidget 'ConnectWidget')
+* [Widget Overview](./GettingStarted/WidgetOverview 'WidgetOverview')
+* [Your First Automation](./GettingStarted/YourFirstAutomation 'YourFirstAutomation')
+* [Running on a Command Line](./GettingStarted/CommandLine 'CommandLine')
+* [IIS Deployment](./GettingStarted/IISDeployment 'IISDeployment')
 
 ## Reference
-* [Configurations](./Configurations.md 'Configurations')
-* [Models](./Models.md 'Models')
-* [Test Cases (Rhino Specs)](./TestCases.md 'TestCases')
-* [Logs](./Logs.md 'Logs')
-* [Rhino](./Rhino.md 'Rhino')
-* [Debug](./Debug.md 'Debug')
+* [Configurations](./ApiReference/Configurations 'Configurations')
+* [Models](./ApiReference/Models 'Models')
+* [Test Cases (Rhino Specs)](./ApiReference/TestCases 'TestCases')
+* [Logs](./ApiReference/Logs 'Logs')
+* [Rhino](./ApiReference/Rhino 'Rhino')
+* [Debug](./ApiReference/Debug 'Debug')

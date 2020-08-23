@@ -5,7 +5,7 @@ Use the following API methods to request details about _**Rhino Test Cases**_ an
 Returns a list of available _**Rhino Models**_.
 
 ```
-GET /tests
+GET /api/v3/tests
 ```
 
 #### Response Content
@@ -49,7 +49,7 @@ The example response includes 2 collections, with 3 tests in each and 2 configur
 Returns an existing _**Rhino Test Case**_ collection.
 
 ```
-GET /:collection_id
+GET /api/v3/tests/:collection_id
 ```
 
 |Name         |Type  |Description                                    |
@@ -61,7 +61,7 @@ Please see below for a typical response:
 
 ```
 [test-id] rhino-documentation-#001
-[test-scenario] search students on https:/student web-site
+[test-scenario] search students on https://gravitymvctestapplication.azurewebsites.net/student web-site
 
 [test-actions]
 1. go to url {@address} using any compliant web-browser
@@ -78,11 +78,11 @@ Please see below for a typical response:
 [test-data-provider]
 [
 	{
-		"address":"https:/student",
+		"address":"https://gravitymvctestapplication.azurewebsites.net/student",
 		"address-expected":"gravitymvctestapplication.azurewebsites.net",
-		"search-text-box":"/input[@id='SearchString']",
+		"search-text-box":"//input[@id='SearchString']",
 		"search-button":"#SearchButton",
-		"students-table": "/td[@id]"
+		"students-table": "//td[@id]"
 	}
 ]
 
@@ -120,7 +120,7 @@ The following system fields are sometimes included in the response:
 Creates a new _**Rhino Test Case Collection**_.
 
 ```
-POST /:configuration_id
+POST /api/tests/:configuration_id
 ```
 
 |Name            |Type  |Description                                                                             |
@@ -133,7 +133,7 @@ New _**Rhino Test Case Collection**_ using the same response format as [Get Test
 #### Request Sample
 ```
 [test-id] rhino-documentation-#001
-[test-scenario] search students on https:/student web-site
+[test-scenario] search students on https://gravitymvctestapplication.azurewebsites.net/student web-site
 
 [test-actions]
 1. go to url {@address} using any compliant web-browser
@@ -150,11 +150,11 @@ New _**Rhino Test Case Collection**_ using the same response format as [Get Test
 [test-data-provider]
 [
 	{
-		"address":"https:/student",
+		"address":"https://gravitymvctestapplication.azurewebsites.net/student",
 		"address-expected":"gravitymvctestapplication.azurewebsites.net",
-		"search-text-box":"/input[@id='SearchString']",
+		"search-text-box":"//input[@id='SearchString']",
 		"search-button":"#SearchButton",
-		"students-table": "/td[@id]"
+		"students-table": "//td[@id]"
 	}
 ]
 
@@ -190,7 +190,7 @@ New _**Rhino Test Case Collection**_ using the same response format as [Get Test
 Returns a list of available _**Rhino Configurations**_ which are associated with this _**Rhino Test Case**_ collection.
 
 ```
-GET /configurations
+GET /api/v3/tests/:collection_id/configurations
 ```
 
 |Name         |Type  |Description                                    |
@@ -229,7 +229,7 @@ Add additional _**Rhino Test Cases**_ into an existing collection. If the _**Tes
 > However, Rhino Engine, will not execute them, since it will distince all IDs before running automation.
 
 ```
-PATCH /:collection_id
+PATCH /api/v3/tests/:collection_id
 ```
 
 |Name         |Type  |Description                                    |
@@ -242,7 +242,7 @@ The request body follows the same format as [Get Test Case Collection](#get-test
 ### Request Example
 ```
 [test-id] rhino-documentation-#003
-[test-scenario] search students on https:/student web-site
+[test-scenario] search students on https://gravitymvctestapplication.azurewebsites.net/student web-site
 
 [test-actions]
 1. go to url {@address} using any compliant web-browser
@@ -259,11 +259,11 @@ The request body follows the same format as [Get Test Case Collection](#get-test
 [test-data-provider]
 [
 	{
-		"address":"https:/student",
+		"address":"https://gravitymvctestapplication.azurewebsites.net/student",
 		"address-expected":"gravitymvctestapplication.azurewebsites.net",
-		"search-text-box":"/input[@id='SearchString']",
+		"search-text-box":"//input[@id='SearchString']",
 		"search-button":"#SearchButton",
-		"students-table": "/td[@id]"
+		"students-table": "//td[@id]"
 	}
 ]
 
@@ -285,7 +285,7 @@ The request body follows the same format as [Get Test Case Collection](#get-test
 Add additional _**Rhino Configuration**_ into an existing collection.
 
 ```
-PATCH /:configuration_id
+PATCH /api/v3/tests/:collection_id/configurations/:configuration_id
 ```
 
 |Name            |Type  |Description                                    |
@@ -304,7 +304,7 @@ PATCH /:configuration_id
 Deletes an existing _**Rhino Test Case**_ collection.
 
 ```
-DELETE /:collection_id
+DELETE /api/v3/tests/:collection_id
 ```
 
 |Name         |Type  |Description                                    |
@@ -324,7 +324,7 @@ DELETE /:collection_id
 Deletes all existing _**Rhino Test Case**_ collections.
 
 ```
-DELETE /tests
+DELETE /api/v3/tests
 ```
 
 > Please Note: Deleting a collection cannot be undone and it can affect the configurations which were using the test cases.

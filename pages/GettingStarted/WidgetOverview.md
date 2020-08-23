@@ -15,7 +15,7 @@ Rhino's repository.
 You can copy the spec once generated, edit it, send it directly to your A.L.M (i.e. Jira, Azure DevOps, etc.), or save it for later. The
 widget is composed of few sections, each relevant for a different spec section.
 
-> Please [read here](https:/TestCases.md) for deeper explanation about the different spec sections.
+> Please [read here](https://github.com/savanna-projects/rhino-agent/blob/master/docs/pages/ApiReference/TestCases) for deeper explanation about the different spec sections.
 
 ## Locators
 Rhino recorder is being activated by connecting to Rhino widget. Once you are connected, Rhino widget
@@ -28,12 +28,12 @@ records the element locators as follow:
 4. [Short XPath/Full XPath](#xpath)
 
 ### Query Selector
-A [DOMString](https:/DOMString) containing one or more selectors to match against.
-This string must be a valid [CSS selector](https:/CSS_Selectors) string.  
+A [DOMString](https://developer.mozilla.org/en-US/docs/Web/API/DOMString) containing one or more selectors to match against.
+This string must be a valid [CSS selector](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) string.  
 
 ##### See Also
-[CSS Selectors Tutorial](https:/css_syntax.asp)  
-[CSS Selectors Reference](https:/css_selectors.asp)
+[CSS Selectors Tutorial](https://www.w3schools.com/css/css_syntax.asp)  
+[CSS Selectors Reference](https://www.w3schools.com/cssref/css_selectors.asp)
 
 ### Link Text
 A Link Text is used to identify the links element on a web page, by the inner text of ```<a></a>``` tags.  
@@ -58,12 +58,12 @@ ID is used to identify the element on a web page, by the value of ```id``` attri
 To get the ```Students``` link, the value for the ID locator will be ```sdnt```.
 
 ### XPath
-A [XPath](https:/XPath) containing one or more selectors to match against.
+A [XPath](https://developer.mozilla.org/en-US/docs/Web/XPath) containing one or more selectors to match against.
 This string must be a valid XPath string.  
 
 ##### See Also
-[XPath Tutorial](https:/xpath_intro.asp)  
-[XPath Reference](https:/xpath_syntax.asp)
+[XPath Tutorial](https://www.w3schools.com/xml/xpath_intro.asp)  
+[XPath Reference](https://www.w3schools.com/xml/xpath_syntax.asp)
 
 ## Record Locators
 In order to record a locator according to your test step do the following.
@@ -77,7 +77,7 @@ The following is expected
 
 > Please note, some elements might not have all locator types, but all elements have ```CSS Selector``` and ```Full XPath``` locators.
 
-![image_2_1.png](../image_2_1.png)
+![image_2_1.png](../../images/image_2_1.png)
 
 ## Actions
 By using Rhino recorder, you can create simple or complex actions, each action can be recorded or manually created. Every action is
@@ -95,7 +95,7 @@ a link with the ```Link Text``` students, I will select the ```Link Text``` loca
 
 ### Argument
 Additional information to pass with the action. For example, if my action is ```GoToUrl``` the argument will be the URL I want to
-navigate to (like ```https:/www.foo.io```).  
+navigate to (like ```https://www.foo.io```).  
 
 > Please note, argument may be different, based on the action the information you want to pass.
 
@@ -113,12 +113,12 @@ In that case, my action will be ```GoToUrl```, my locator will be the element I 
 regular expression will be ```(www|http:|https:)+[^\s]+[\w]```.
 
 ##### See Also
-[Regual Expression Reference](https:/regular-expression-language-quick-reference)  
+[Regual Expression Reference](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference)  
 
 In order to get help and information about a specific action, select it from the list and expand the ```Help & Examples``` panel
 
-![image_2_2.png](../image_2_2.png)  
-![image_2_3.png](../image_2_3.png)
+![image_2_2.png](../../images/image_2_2.png)  
+![image_2_3.png](../../images/image_2_3.png)
 
 ## Expected Results
 By using Rhino recorder, you can create simple or complex expected result, each result is manually created. Every expected result is
@@ -143,18 +143,18 @@ equal, not equal, greater than, match (regular expression), etc.
 ### Expected Value
 The expected result value to assert against. This value may be different depends on the component selected.  
 
-![image_2_5.png](../image_2_5.png)  
+![image_2_5.png](../../images/image_2_5.png)  
   
 
 The expected result will be applied to the last action in the scenario and can seen when clicking on the beaker icon.  
 
-![image_2_4.png](../image_2_4.png)
+![image_2_4.png](../../images/image_2_4.png)
 
 ## Scenario Interface
 This is the place where you can see the recorded steps and their values, copy the generated spec, give a title to your test case and organize your test steps.
 
 ## Action Buttons
-![image_2_6.png](../image_2_6.png)  
+![image_2_6.png](../../images/image_2_6.png)  
   
 From Left to Right
 |Button  |Description                                                        |
@@ -174,7 +174,7 @@ From Left to Right
 |Field         |Description                                                                                                                           |
 |--------------|--------------------------------------------------------------------------------------------------------------------------------------|
 |Connector Type|Will be used to connect to an Application Lifecycle Manager (A.L.M). For example, Jira, Test Rail or Azure DevOps.                    |
-|Server Address|The A.L.M server address as provided by the A.L.M provider. For example, http:/ or https:/|
+|Server Address|The A.L.M server address as provided by the A.L.M provider. For example, http://myjira:8080/ or https://organization.visualstudio.com/|
 |Project       |The project ID or Name under which to generate test cases. For example "My Project" or "PRJ-1".                                       |
 |Test Suite    |Test suite or Test set id under which to create this test case. If not provided the test case will be created under the project.      |
 |User Name     |A valid user with permissions to create test cases.                                                                                   |
@@ -190,5 +190,5 @@ From Left to Right
 ### Rhino Options
 |Field    |Description                                                                                                                                               |
 |---------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-|User Name|A valid Rhino user name. If you don't have any, please [register for free Gravity API account](https:/Register).|
+|User Name|A valid Rhino user name. If you don't have any, please [register for free Gravity API account](https://g-api.azurewebsites.net/Identity/Account/Register).|
 |Password |Grid endpoint or local driver path. This also support 3rd party like Browser Stack & Lambda Testing.                                                      |
