@@ -13,7 +13,7 @@ GET /api/logs/:log_id/configuration/:configuration_id
 
 |Name            |Type  |Description                                                                                |
 |----------------|------|-------------------------------------------------------------------------------------------|
-|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyMMdd```|
+|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyd```|
 |configuration_id|string|The ID of the configuration group.                                                         |
 
 #### Response Content
@@ -67,7 +67,7 @@ GET /api/logs/:log_id/configuration/:configuration_id/size/:size
 
 |Name            |Type  |Description                                                                                |
 |----------------|------|-------------------------------------------------------------------------------------------|
-|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyMMdd```|
+|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyd```|
 |configuration_id|string|The ID of the configuration group.                                                         |
 |size            |number|A fixed number of lines from the end of the log upwards.                                   |
 
@@ -96,7 +96,7 @@ GET /api/logs/:log_id/configuration/:configuration_id/download
 
 |Name            |Type  |Description                                                                                |
 |----------------|------|-------------------------------------------------------------------------------------------|
-|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyMMdd```|
+|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyd```|
 |configuration_id|string|The ID of the configuration group.                                                         |
 
 #### Response Content
