@@ -8,12 +8,12 @@ Returns an existing _**Automation Log**_.
 > If not specified, the default logs directory is ```<current_directory>\Logs```.
 
 ```
-GET /api/logs/:log_id/configuration/:configuration_id
+GET /:configuration_id
 ```
 
 |Name            |Type  |Description                                                                                |
 |----------------|------|-------------------------------------------------------------------------------------------|
-|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyd```|
+|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyMMdd```|
 |configuration_id|string|The ID of the configuration group.                                                         |
 
 #### Response Content
@@ -37,10 +37,10 @@ Automation.Kdd.Agent Information: 0 : INF - 2020-07-08 07:31:29.094
     MachineName: DESKTOP-G1MC8H7
     Message    : executing 'Login'
 
-Automation.Kdd.Agent Information: 0 : [GoToUrl]; argument [https://gravitymvctestapplication.azurewebsites.net/] executed
+Automation.Kdd.Agent Information: 0 : [GoToUrl]; argument [https:/] executed
 Automation.Kdd.Agent Information: 0 : [SendKeys]; element [Username]; argument [userName] executed
 Automation.Kdd.Agent Information: 0 : [SendKeys]; element [Password]; argument [password] executed
-Automation.Kdd.Agent Information: 0 : [Click]; element [//button[contains(.,'Log In')]] executed
+Automation.Kdd.Agent Information: 0 : [Click]; element [/button[contains(.,'Log In')]] executed
 Automation.Kdd.Agent Information: 0 : [WaitForUrl] executed
 Automation.Kdd.Agent Information: 0 : [Assert]; argument [{{$ --url --match:Dashboard}}] executed
 Automation.Kdd.Agent Information: 0 : [CloseBrowser] executed
@@ -62,12 +62,12 @@ Returns an existing _**Automation Log**_ tail, by specific size.
 > If not specified, the default logs directory is ```<current_directory>\Logs```.
 
 ```
-GET /api/logs/:log_id/configuration/:configuration_id/size/:size
+GET /:size
 ```
 
 |Name            |Type  |Description                                                                                |
 |----------------|------|-------------------------------------------------------------------------------------------|
-|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyd```|
+|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyMMdd```|
 |configuration_id|string|The ID of the configuration group.                                                         |
 |size            |number|A fixed number of lines from the end of the log upwards.                                   |
 
@@ -91,12 +91,12 @@ Downloads an existing _**Automation Log**_ as _**zip**_ file.
 > If not specified, the default logs directory is ```<current_directory>\Logs```.
 
 ```
-GET /api/logs/:log_id/configuration/:configuration_id/download
+GET /download
 ```
 
 |Name            |Type  |Description                                                                                |
 |----------------|------|-------------------------------------------------------------------------------------------|
-|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyd```|
+|log_id          |string|The ID of the _**Automation Log**_. Will be the date in the following format ```yyyyMMdd```|
 |configuration_id|string|The ID of the configuration group.                                                         |
 
 #### Response Content

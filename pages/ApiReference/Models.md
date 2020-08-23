@@ -5,7 +5,7 @@ Use the following API methods to request details about _**Rhino Models**_ and to
 Returns a list of available _**Rhino Models**_.
 
 ```
-GET /api/v3/models
+GET /models
 ```
 
 #### Response Content
@@ -52,7 +52,7 @@ The example response includes 2 models, with 1 entries each and 2 configurations
 Returns an existing _**Rhino Model**_ collection.
 
 ```
-GET /api/v3/models/:collection_id
+GET /:collection_id
 ```
 
 |Name         |Type  |Description                                |
@@ -76,14 +76,14 @@ Please see below for a typical response:
 			},
 			{
 				"name": "search students button",
-				"value": "//input[@id='SearchButton']",
+				"value": "/input[@id='SearchButton']",
                 "type": "xpath",
 				"model": "Students Input Models",
 				"comment": "Search students button on the top center panel under students page."
 			}	
 		],
         "context": {
-            "pageUrl": "https://gravitymvctestapplication.azurewebsites.net/student"
+            "pageUrl": "https:/student"
 		}
 	},
     "name": "Students Table Models",
@@ -120,7 +120,7 @@ The following system fields are always included in the response:
 Creates a new _**Rhino Model**_.
 
 ```
-POST /api/v3/models
+POST /models
 ```
 
 ### Request Fields
@@ -141,14 +141,14 @@ The request body follows the same format as [Get Model](#get-model) response con
 			},
 			{
 				"name": "search students button",
-				"value": "//input[@id='SearchButton']",
+				"value": "/input[@id='SearchButton']",
                 "type": "xpath",
 				"model": "Students Input Models",
 				"comment": "Search students button on the top center panel under students page."
 			}	
 		],
         "context": {
-            "pageUrl": "https://gravitymvctestapplication.azurewebsites.net/student"
+            "pageUrl": "https:/student"
 		}
 	}
 ]
@@ -165,7 +165,7 @@ The request body follows the same format as [Get Model](#get-model) response con
 Returns a list of available _**Rhino Configurations**_ which are associated with this _**Rhino Model**_ collection.
 
 ```
-GET /api/v3/models/:collection_id/configurations
+GET /configurations
 ```
 
 |Name         |Type  |Description                                 |
@@ -202,7 +202,7 @@ Add additional _**Rhino Models**_ into an existing collection. If the model name
 it will be ignored.
 
 ```
-PATCH /api/v3/models/:collection_id
+PATCH /:collection_id
 ```
 
 |Name         |Type  |Description                                 |
@@ -227,14 +227,14 @@ The request body follows the same format as [Get Model](#get-model) response con
 			},
 			{
 				"name": "search students button",
-				"value": "//input[@id='SearchButton']",
+				"value": "/input[@id='SearchButton']",
                 "type": "xpath",
 				"model": "Students Input Models",
 				"comment": "Search students button on the top center panel under students page."
 			}	
 		],
         "context": {
-            "pageUrl": "https://gravitymvctestapplication.azurewebsites.net/student"
+            "pageUrl": "https:/student"
 		}
 	}
 ]
@@ -251,7 +251,7 @@ The request body follows the same format as [Get Model](#get-model) response con
 Add additional _**Rhino Configuration**_ into an existing collection.
 
 ```
-PATCH /api/v3/models/:collection_id/configurations/:configuration_id
+PATCH /:configuration_id
 ```
 
 |Name            |Type  |Description                                |
@@ -270,7 +270,7 @@ PATCH /api/v3/models/:collection_id/configurations/:configuration_id
 Deletes an existing _**Rhino Model**_ collection.
 
 ```
-DELETE /api/v3/models/:collection_id
+DELETE /:collection_id
 ```
 
 |Name         |Type  |Description                                |
@@ -290,7 +290,7 @@ DELETE /api/v3/models/:collection_id
 Deletes all existing _**Rhino Model**_ collections.
 
 ```
-DELETE /api/v3/models
+DELETE /models
 ```
 
 > Please Note: Deleting a collection cannot be undone and it can affect test cases and configurations which were using the models.

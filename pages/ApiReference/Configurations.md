@@ -5,7 +5,7 @@ Use the following API methods to request details about _**Rhino Configurations**
 Returns a list of available _**Rhino Configurations**_.
 
 ```
-GET /api/v3/configurations
+GET /configurations
 ```
 
 #### Response Content
@@ -45,7 +45,7 @@ The example response includes one configuration group, with one elements collect
 Returns an existing _**Rhino Configuration**_.
 
 ```
-GET /api/v3/configurations/:configuration_id
+GET /:configuration_id
 ```
 
 |Name            |Type  |Description                             |
@@ -64,11 +64,11 @@ Please see below for a typical response:
     "driverParameters": [
         {
             "driver": "ChromeDriver",
-            "driverBinaries": "http://localhost:4444/wd/hub"
+            "driverBinaries": "http:/hub"
         },
         {
             "driver": "FirefoxDriver",
-            "driverBinaries": "http://localhost:4444/wd/hub"
+            "driverBinaries": "http:/hub"
         }
     ],
     "dataSource": [],
@@ -189,7 +189,7 @@ The following system fields are always included in the response:
 Creates a new _**Rhino Configuration**_.
 
 ```
-POST /api/v3/configurations
+POST /configurations
 ```
 
 ### Request Fields
@@ -203,11 +203,11 @@ The request body follows the same format as [Get Configuration](#get-configurati
     "driverParameters": [
         {
             "driver": "ChromeDriver",
-            "driverBinaries": "http://localhost:4444/wd/hub"
+            "driverBinaries": "http:/hub"
         },
         {
             "driver": "FirefoxDriver",
-            "driverBinaries": "http://localhost:4444/wd/hub"
+            "driverBinaries": "http:/hub"
         }
     ],
     "dataSource": [],
@@ -264,7 +264,7 @@ The request body follows the same format as [Get Configuration](#get-configurati
 Updates an existing _**Rhino Configuration**_.
 
 ```
-PUT /api/v3/configurations/:configuration_id
+PUT /:configuration_id
 ```
 
 |Name            |Type  |Description                             |
@@ -282,11 +282,11 @@ The request body follows the same format as [Get Configuration](#get-configurati
     "driverParameters": [
         {
             "driver": "ChromeDriver",
-            "driverBinaries": "http://localhost:4444/wd/hub"
+            "driverBinaries": "http:/hub"
         },
         {
             "driver": "FirefoxDriver",
-            "driverBinaries": "http://localhost:4444/wd/hub"
+            "driverBinaries": "http:/hub"
         }
     ],
     "dataSource": [],
@@ -344,7 +344,7 @@ The request body follows the same format as [Get Configuration](#get-configurati
 Deletes an existing _**Rhino Configuration**_.
 
 ```
-DELETE /api/v3/configurations/:configuration_id
+DELETE /:configuration_id
 ```
 
 |Name            |Type  |Description                             |
@@ -364,7 +364,7 @@ DELETE /api/v3/configurations/:configuration_id
 Deletes all existing _**Rhino Configuration**_ for the authenticated user.
 
 ```
-DELETE /api/v3/configurations
+DELETE /configurations
 ```
 
 > Please Note: Deleting a configuration cannot be undone. It does not, however, affect test cases/models.
